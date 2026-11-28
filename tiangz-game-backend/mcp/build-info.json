@@ -1,24 +1,24 @@
 {
   "formatVersion": 1,
   "package": "@tiangz/developer-tools-core",
-  "version": "0.16.3",
-  "lockSha256": "63351255799eec7693fd3c6c4a8ef2e240bbdc1dd771228c99fdc3b142938bac",
-  "bundleSha256": "cb7afb57e7089cfbda1fa6717e07c50031cf4ec0ad66d7e3fd9b09fed76b148b",
+  "version": "0.16.6",
+  "lockSha256": "a9905dd51b3da985b2fca8fa51ac95910909e3e653750c53c3540d931ac0bac8",
+  "bundleSha256": "78d8be4282f777bc8745feec4bb5e438180b42b0bb5342c0103b6c5b4a7fbf7d",
   "noticesSha256": "eaeb61718e7c91b8e4054d08ba5d4958f6edf81451b87393932fea97f5051a5b",
   "dependencies": [
     {
       "name": "@modelcontextprotocol/core",
-      "version": "2.0.0",
-      "license": "MIT"
+      "version": "2.4.0",
+      "license": "Apache-2.0"
     },
     {
       "name": "@modelcontextprotocol/server",
-      "version": "2.0.0",
-      "license": "MIT"
+      "version": "2.4.0",
+      "license": "Apache-2.0"
     },
     {
       "name": "zod",
-      "version": "4.4.3",
+      "version": "4.6.7",
       "license": "MIT"
     }
   ]

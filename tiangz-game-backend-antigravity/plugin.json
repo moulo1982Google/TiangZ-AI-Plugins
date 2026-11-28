@@ -1,0 +1,16 @@
+{
+  "name": "tiangz-game-backend",
+  "displayName": "TiangZ Game Backend",
+  "version": "0.3.4",
+  "description": "TiangZ, TiangZ-DBProxy, and TiangZ-Examples game backend development assistant with portable rules and the read-only tiangz_design MCP server.",
+  "logo": "assets/icon.png",
+  "author": {
+    "name": "TiangZ Developer"
+  },
+  "repository": "https://github.com/moulo1982Google/TiangZ-AI-Plugins",
+  "suggestedPrompts": [
+    "Review this TiangZ Model/Hotfix change against the development contract",
+    "Infer the TiangZ system archetype and recommend ownership, sync, and persistence design",
+    "Check DBProxy persistence retry, transaction atomicity, and timer lifecycle rules"
+  ]
+}

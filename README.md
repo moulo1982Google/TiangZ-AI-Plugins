@@ -1,16 +1,17 @@
-> 当前候选：插件 **0.3.3**，随包 MCP 为 Developer Core **0.16.3**，面向 TiangZ 0.7.3 的开发约束与检查入口；说明见 [RELEASE-0.3.3.md](RELEASE-0.3.3.md)。历史 0.3.2 见 [RELEASE-v0.7.3.md](RELEASE-v0.7.3.md)，历史标签与制品保持原身份。
+> 当前候选：插件 **0.3.4**，随包 MCP 为 Developer Core **0.16.6**，新增 Antigravity 原生插件目录 `tiangz-game-backend-antigravity/`；说明见 [RELEASE-0.3.4.md](RELEASE-0.3.4.md)。历史 0.3.3 见 [RELEASE-0.3.3.md](RELEASE-0.3.3.md)，0.3.2 见 [RELEASE-v0.7.3.md](RELEASE-v0.7.3.md)，历史标签与制品保持原身份。
 
 # TiangZ AI Plugins
 
-TiangZ AI 插件当前候选版本为 **0.3.3**，保持独立版本序列；不表示客户端 Marketplace 上架。工程检查入口以所选 TiangZ checkout 的真实工具与依赖身份为准。
+TiangZ AI 插件当前候选版本为 **0.3.4**，保持独立版本序列；不表示客户端 Marketplace 上架。工程检查入口以所选 TiangZ checkout 的真实工具与依赖身份为准。
 
 | 目录 | 内容 |
 | --- | --- |
 | `tiangz-game-backend/` | Codex / Claude Code 插件：技能、开发约束与随包的只读 MCP |
+| `tiangz-game-backend-antigravity/` | Antigravity 插件：清单、`mcp_config.json`、技能、开发约束与随包的只读 MCP |
 | `claude/tiangz-game-backend/` | 可单独安装的 Claude Skill |
-| `tiangz-game-backend-cindy/` | Cindy 源码和 `tiangz-game-backend-0.3.3.cindy`；保留历史归档 |
+| `tiangz-game-backend-cindy/` | Cindy 源码和 `tiangz-game-backend-0.3.4.cindy`；保留历史归档 |
 | `.claude-plugin/marketplace.json` | Claude Code 本地市场 `tiangz-local` |
-| `distribution-manifest.json` | 12 个生成文件的 SHA256 与插件/Core 版本 |
+| `distribution-manifest.json` | 19 个生成文件的 SHA256 与插件/Core 版本 |
 
 技能覆盖 TiangZ、DBProxy、Examples 的模块边界、协议、Timer、持久化、热更和验收证据。规则和设计建议不能替代当前检出的代码、生成锁及正式检查。
 
@@ -31,30 +32,31 @@ Claude Code 在目标项目会话中添加本仓库的克隆路径并安装：
 
 只需要技能时，可将 `claude/tiangz-game-backend/` 复制到目标项目 `.claude/skills/tiangz-game-backend/`，该方式不安装 MCP。
 
-MCP 来自 Developer Core **0.16.3**，提供 `list_design_rules`、`infer_system_archetype`、`recommend_system_design` 三个只读工具。29 项规则包含 Model 导出、协议合并后检查、无变化操作身份、领域装配与目标执行证据；既有请求/响应与工具能力不变。`mcp/build-info.json` 记录实际 bundle、构建锁及依赖许可证哈希，握手版本必须与该清单一致。分发时保留 `mcp/LICENSE`、`mcp/NOTICE` 与第三方 `NOTICES.txt`。
+MCP 来自 Developer Core **0.16.6**，提供 `list_design_rules`、`infer_system_archetype`、`recommend_system_design` 三个只读工具。`mcp/build-info.json` 记录实际 bundle、构建锁及依赖许可证哈希，握手版本必须与该清单一致。分发时保留 `mcp/LICENSE`、`mcp/NOTICE` 与第三方 `NOTICES.txt`。
 
 路径依据：[Codex MCP 加载器](https://github.com/openai/codex/blob/main/codex-rs/codex-mcp/src/plugin_config.rs)、[Claude 插件清单规范](https://code.claude.com/docs/en/plugins-reference)。以实际客户端验收结果确认支持范围。
 
+## Antigravity
+
+需要 Node.js 20 以上。将 `tiangz-game-backend-antigravity/` 复制或链接到 Antigravity 全局插件目录 `~/.gemini/config/plugins/tiangz-game-backend/`（Windows 为 `%USERPROFILE%\.gemini\config\plugins\tiangz-game-backend\`）。
+
+目录包含原生 `plugin.json`、`mcp_config.json`（通过 `${PLUGIN_ROOT}/mcp/tiangz-design-mcp.cjs` 启动 `tiangz_design` 只读 MCP 服务）与 `skills/tiangz-game-backend/`。安装后可在 Antigravity Customizations 页面中管理启用/禁用。
+
 ## Cindy
 
-安装 `tiangz-game-backend-cindy/tiangz-game-backend-0.3.3.cindy`。首次使用可选择客户端的本地模式；登录页尚无数据所有者时不能启动插件沙箱。
+安装 `tiangz-game-backend-cindy/tiangz-game-backend-0.3.4.cindy`。首次使用可选择客户端的本地模式；登录页尚无数据所有者时不能启动插件沙箱。
 
 插件包含四个只读工具、六类设计建议。环境工具明确返回“未探测”，不会把旧版本号当成当前工作区版本，也不执行编译、安装、数据库操作或服务启动。
 
 ## 实际验收
 
-2026-10-13 的 0.3.3 候选验收：正式分发及 `--check` 通过；13 个产物中 12 个文件的 SHA256、Cindy 归档 CRC、两份技能格式与维护源字节核对通过。版本/包身份、bundle hash、归档字节及缺 manifest hash 五项临时副本反例均明确失败，输入字节未改。提取包启动的真实 MCP 握手为 0.16.3，三工具保持只读，返回 29 项规则及包含新增持久化约束的 Quest 建议。
+**0.3.4** 候选本地制品验收（`TiangZ` `main` / `0.7.9`）：
 
-Codex CLI 0.162.0-alpha.17.2 的两个独立临时会话实际调用了随包 MCP。第一会话的文件读取被客户端策略拒绝，保留失败事实；第二会话在相同策略下接收实际技能/reference 原文及主会话真实 Model 检查 JSON，独立评审确认九项场景核心判断符合规则。证据清单仍有生命周期、仍未知、真实 DB、不同键并发及逐帧核对缺项；A07 完整行为验收仅部分关闭。此结果仅覆盖提供证据后的语义判断：模型后端身份未知，不能证明独立读取工程、执行检查、所有模型稳定改善或 Marketplace 安装生效。Claude/Cindy 客户端安装与 UI 本轮未重验，生产配置未改。
+- `npm run test:ai-assistants`（`build.mjs`、`check.mjs`、`build.mjs --check`、`check.test.mjs`）全部通过，覆盖 Codex / Claude / Antigravity 三份技能目录与 Cindy 四工具六类建议检查。
+- `python tools/ai-assistants/distribute.py --repository <TiangZ-AI-Plugins>` 与 `--check` 通过：20 个分发产物（19 个受清单记录文件的 SHA256 + `distribution-manifest.json`）复核零差异。
+- 实测提取包中的 `mcp/tiangz-design-mcp.cjs`：`initialize` 握手返回 `tiangz-design` `0.16.6`，`tools/list` 返回 `list_design_rules`、`infer_system_archetype`、`recommend_system_design` 三个只读工具（`readOnlyHint: true`）。
 
-2026-09-27 使用隔离配置验证（对象是 0.3.0-rc.1 与 MCP 0.16.1-rc.2；0.3.0/0.3.1 只换版本号与 MCP 构建身份，0.3.2 只补充技能文字，客户端验收未重做）：
-
-- Codex CLI 0.158.0-alpha.2 安装并加载候选技能；客户端真实 MCP 调用返回设计规则和 Quest 建议。
-- Claude Code 2.1.275 校验清单，通过新控制会话发现技能；MCP 连接成功，服务报告 0.16.1-rc.2，三工具均标为只读。
-- Cindy 0.1.93 对实际归档 inspect/install/reload 成功，客户端沙箱状态为 running；安装文件与归档哈希另行核对。
-- 实际归档的 12 个文件哈希、技能校验、四个 Cindy 工具与六类建议通过。Cindy 工具行为是归档测试结果；未冒充通过客户端模型对话或 Forge 发布审核。上述客户端验收均未发起模型推理。
-
-原始客户端日志、版本、包身份及失败原因在联合宿主的 `temp/v0.7-ai-client-acceptance/` 与 `temp/v0.7-ai-rc1-artifact-identity.json`。原 `.cmd` 全局依赖和硬编码 0.13.0 握手已修复；保留最初反例，不以成功重跑替换失败事实。生产用户配置未安装或更新本候选。
+历史 **0.3.3** 候选验收（2026-10-13）：正式分发及 `--check`、五项临时副本反例、提取包 MCP 0.16.3 握手及 Codex 临时会话九项语义评审通过；详见 [RELEASE-0.3.3.md](RELEASE-0.3.3.md)。历史 0.3.0-rc.1 隔离客户端验收（2026-09-27）日志与记录保留原样。
 
 ## 更新与复现
 
@@ -70,4 +72,4 @@ python tools/ai-assistants/distribute.py --repository <本分发仓库>
 python tools/ai-assistants/distribute.py --repository <本分发仓库> --check
 ```
 
-分发默认使用该宿主正式安装的 Developer Core，并在复制前核对版本和哈希；联合开发可显式传 `--developer-tools <构建后的 Developer Tools>`。脚本不会全局安装插件。Cindy、Codex、Claude 三份插件清单版本必须一致。旧归档保留作历史证据，安装时选择这里注明的候选文件；不要将测试 profile、凭据或运行日志复制进分发包。
+分发默认使用该宿主正式安装的 Developer Core，并在复制前核对版本和哈希；联合开发可显式传 `--developer-tools <构建后的 Developer Tools>`。脚本不会全局安装插件。Cindy、Codex、Claude、Antigravity 四份插件清单版本必须一致。旧归档保留作历史证据，安装时选择这里注明的候选文件；不要将测试 profile、凭据或运行日志复制进分发包。

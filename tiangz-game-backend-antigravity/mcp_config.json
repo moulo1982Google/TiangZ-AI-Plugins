@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "tiangz_design": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/tiangz-design-mcp.cjs"
+      ]
+    }
+  }
+}
