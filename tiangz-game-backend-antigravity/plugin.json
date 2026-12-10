@@ -1,16 +1,30 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "tiangz-game-backend",
   "displayName": "TiangZ Game Backend",
   "version": "0.3.4",
-  "description": "TiangZ, TiangZ-DBProxy, and TiangZ-Examples game backend development assistant with portable rules and the read-only tiangz_design MCP server.",
-  "logo": "assets/icon.png",
-  "author": {
-    "name": "TiangZ Developer"
-  },
-  "repository": "https://github.com/moulo1982Google/TiangZ-AI-Plugins",
+  "description": "Bootstrap, design, develop, and verify game servers with TiangZ (Rust runtime + TypeScript modules) and TiangZ-DBProxy.",
+  "logo": "assets/logo.png",
   "suggestedPrompts": [
-    "Review this TiangZ Model/Hotfix change against the development contract",
-    "Infer the TiangZ system archetype and recommend ownership, sync, and persistence design",
-    "Check DBProxy persistence retry, transaction atomicity, and timer lifecycle rules"
+    "Create a new TiangZ game backend project from scratch",
+    "Design a player buff, item, or quest system for my TiangZ server",
+    "Review my TiangZ module changes for Model/Hotfix, protocol, and persistence rules"
+  ],
+  "author": {
+    "name": "TiangZ Developer",
+    "url": "https://github.com/moulo1982Google/TiangZ"
+  },
+  "homepage": "https://github.com/moulo1982Google/TiangZ",
+  "repository": "https://github.com/moulo1982Google/TiangZ-AI-Plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "tiangz",
+    "game-backend",
+    "game-server",
+    "dbproxy",
+    "rust",
+    "typescript",
+    "slg",
+    "mmorpg"
   ]
 }
