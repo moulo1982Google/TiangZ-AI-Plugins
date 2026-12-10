@@ -1,15 +1,15 @@
-> 当前候选：插件 **0.3.4**，随包 MCP 为 Developer Core **0.16.6**，新增 Antigravity 插件目录 `tiangz-game-backend-antigravity/`；说明见 [RELEASE-0.3.4.md](RELEASE-0.3.4.md)。历史 0.3.3 见 [RELEASE-0.3.3.md](RELEASE-0.3.3.md)，0.3.2 见 [RELEASE-v0.7.3.md](RELEASE-v0.7.3.md)，历史标签与制品保持原身份。
+> 当前发布：插件 **0.3.5**（标签 `v0.3.5`），随包 MCP 为 Developer Core **0.16.6**；说明见 [RELEASE-0.3.5.md](RELEASE-0.3.5.md)。历史版本见 [RELEASE-0.3.4.md](RELEASE-0.3.4.md)、[RELEASE-0.3.3.md](RELEASE-0.3.3.md) 与 [RELEASE-v0.7.3.md](RELEASE-v0.7.3.md)，历史标签与制品保持原身份。
 
 # TiangZ AI Plugins
 
-TiangZ AI 插件当前候选版本为 **0.3.4**，保持独立版本序列；不表示客户端 Marketplace 上架。工程检查入口以所选 TiangZ checkout 的真实工具与依赖身份为准。
+TiangZ AI 插件当前发布版本为 **0.3.5**，保持独立版本序列；不表示各客户端官方 Marketplace 已上架。工程检查入口以所选 TiangZ checkout 的真实工具与依赖身份为准。
 
 | 目录 | 内容 |
 | --- | --- |
 | `tiangz-game-backend/` | Codex / Claude Code 插件：技能、开发约束与随包的只读 MCP |
 | `tiangz-game-backend-antigravity/` | Antigravity 插件：新游戏冷启动引导规则/技能、开发约束技能与随包的只读 MCP |
 | `claude/tiangz-game-backend/` | 可单独安装的 Claude Skill |
-| `tiangz-game-backend-cindy/` | Cindy 源码和 `tiangz-game-backend-0.3.4.cindy`；保留历史归档 |
+| `tiangz-game-backend-cindy/` | Cindy 源码和 `tiangz-game-backend-0.3.5.cindy`；保留历史归档 |
 | `.claude-plugin/marketplace.json` | Claude Code 本地市场 `tiangz-local` |
 | `distribution-manifest.json` | 19 个生成文件的 SHA256 与插件/Core 版本（共 20 个分发产物） |
 
@@ -38,7 +38,7 @@ MCP 来自 Developer Core **0.16.6**，提供 `list_design_rules`、`infer_syste
 
 ## Antigravity
 
-`tiangz-game-backend-antigravity/` 为 Antigravity App、CLI 与 IDE 打包了完整插件（版本 **0.3.4**，随包 MCP 来自 Developer Core **0.16.6**），包含以下组件：
+`tiangz-game-backend-antigravity/` 为 Antigravity App、CLI 与 IDE 打包了完整插件（版本 **0.3.5**，随包 MCP 来自 Developer Core **0.16.6**），包含以下组件：
 
 - `skills/tiangz-new-game/`：新游戏后端冷启动引导技能。先检查工作区与工具链（`git`、`node >= 20`、`npm`、`cargo`/`rustc`），向用户确认克隆目录、新工程路径、模块 ID 与模式（纯 TypeScript 或 `--with-rust`）后，默认拉取 `TiangZ` 最新稳定 `v*` tag（`TiangZ-DBProxy` / `TiangZ-Examples` 仅按需克隆），并执行 `npm install`、`project:create` 与 `doctor` → `setup` → `host-build` → `build` → `smoke`。
 - `rules/tiangz-game-backend-bootstrap.md`：`model_decision` 触发规则，用户提出开发后端游戏且未指定其他引擎时自动路由至 `tiangz-new-game`（未安装时）或 `tiangz-game-backend`（已有工程时）。
@@ -63,13 +63,13 @@ agy plugin install https://github.com/moulo1982Google/TiangZ-AI-Plugins/tree/mai
 
 ## Cindy
 
-安装 `tiangz-game-backend-cindy/tiangz-game-backend-0.3.4.cindy`。首次使用可选择客户端的本地模式；登录页尚无数据所有者时不能启动插件沙箱。
+安装 `tiangz-game-backend-cindy/tiangz-game-backend-0.3.5.cindy`。首次使用可选择客户端的本地模式；登录页尚无数据所有者时不能启动插件沙箱。
 
 插件包含四个只读工具、六类设计建议。环境工具明确返回“未探测”，不会把旧版本号当成当前工作区版本，也不执行编译、安装、数据库操作或服务启动。
 
 ## 实际验收
 
-2026-12-10 的 0.3.4 候选验收：同步 TiangZ `v0.7.15` 生成源与 Developer Core `0.16.6`，新增 `tiangz-game-backend-antigravity/`；`build.mjs --check`、`check.mjs` 与 `distribute.py --check`（19 个生成文件 + 清单共 20 个产物）通过；随包 MCP stdio 实测握手 `tiangz-design` `0.16.6`，三工具均标 `readOnlyHint: true`，`list_design_rules` 返回 29 项规则；`agy plugin validate --strict ./tiangz-game-backend-antigravity` 零错误零警告通过。本轮未写入本机全局插件目录，未重验 Codex/Claude/Cindy 客户端界面，尚未提交 Antigravity Marketplace 审核。
+2026-12-10 的 0.3.5 发布验收：在 `0.3.4`（Developer Core `0.16.6`）基础上合入 Antigravity 冷启动引导规则/技能、Marketplace 清单字段与 `design` 服务键修复；`TiangZ` 主仓 `npm run test:ai-assistants` 与 `distribute.py --check`（19 个生成文件 + 清单共 20 个产物）通过；随包 MCP stdio 实测握手 `tiangz-design` `0.16.6`，三工具均标 `readOnlyHint: true`，`list_design_rules` 返回 29 项规则；`agy plugin validate --strict ./tiangz-game-backend-antigravity` 零错误零警告通过。本轮未写入本机全局插件目录，未重验 Codex/Claude/Cindy 客户端界面，尚未提交 Antigravity Marketplace 审核。
 
 2026-10-13 的 0.3.3 候选验收：正式分发及 `--check` 通过；13 个产物中 12 个文件的 SHA256、Cindy 归档 CRC、两份技能格式与维护源字节核对通过。版本/包身份、bundle hash、归档字节及缺 manifest hash 五项临时副本反例均明确失败，输入字节未改。提取包启动的真实 MCP 握手为 0.16.3，三工具保持只读，返回 29 项规则及包含新增持久化约束的 Quest 建议。
 

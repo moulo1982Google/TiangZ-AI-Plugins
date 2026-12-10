@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "pluginVersion": "0.3.4",
+  "pluginVersion": "0.3.5",
   "validation": "local-artifact-only",
   "developerCoreVersion": "0.16.6",
   "files": {
@@ -13,9 +13,9 @@
     "tiangz-game-backend-antigravity/mcp/tiangz-design-mcp.cjs": "78d8be4282f777bc8745feec4bb5e438180b42b0bb5342c0103b6c5b4a7fbf7d",
     "tiangz-game-backend-antigravity/skills/tiangz-game-backend/SKILL.md": "cef8caa8ceed0e51f0c976f03e6850f2ff6a7658fbe8f7fb7604e765a801424d",
     "tiangz-game-backend-antigravity/skills/tiangz-game-backend/references/development-contract.md": "a78508488b0ff5af410f2e852fe92663868182aac6bd8b4fc359d42223e2aef8",
-    "tiangz-game-backend-cindy/ghost.json": "848a29734147abf1c0bf1146c540d3a7a896f0e0e37bf99693caefa419ce11fe",
+    "tiangz-game-backend-cindy/ghost.json": "c6ed6c06934486315727d05530023918a242242e3ebb97dd273717d20c697c79",
     "tiangz-game-backend-cindy/main.js": "88605a08bbe2f97b227f84b7aeff6b40650f7369a97cc8a518f4df9d5e7d1480",
-    "tiangz-game-backend-cindy/tiangz-game-backend-0.3.4.cindy": "87c947217bcc938f0b69b27c83ad28ba75bdec7c0d987f8141e0605916930bdc",
+    "tiangz-game-backend-cindy/tiangz-game-backend-0.3.5.cindy": "12ffc07063bd614c8933ff1bc88ba2fbce0d04c46fe6cdc13f4147b09babd6ae",
     "tiangz-game-backend/mcp/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "tiangz-game-backend/mcp/NOTICE": "e2778ef18ee2a76bf24909bf4b2bc423bb43e3e0172eec3fbc994abdb071b55b",
     "tiangz-game-backend/mcp/build-info.json": "49ace2202add2dfd9b403517dccb8d1ec6aaef72eada22c7eecbb01ece9c4346",
